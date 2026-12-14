@@ -1,4 +1,4 @@
-# dsh-git-commit
+# dsh-git-commit-push
 
 输入框工具栏里的一个 git 图标。鼠标悬停在它上面，弹出一块面板，里面是四种提交流程：
 
@@ -15,7 +15,7 @@
 
 ```bash
 # 如果 dsh 已经在 PATH 里
-dsh plugin install-bundle /path/to/dsh-git-commit
+dsh plugin install-bundle /path/to/dsh-git-commit-push
 ```
 
 或者用 DSH Web 的 **插件** > **添加插件**，选这个目录。安装后图标出现在输入框工具栏左侧，权限/Plan 芯片右边。

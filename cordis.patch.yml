@@ -2,5 +2,5 @@
 # (a no-op Cordis plugin), and the `dsh.client` declaration in package.json
 # makes the Web app load ./client.js as the browser half.
 - insert:
-    - id: dsh-git-commit
-      name: dsh-git-commit
+    - id: dsh-git-commit-push
+      name: dsh-git-commit-push

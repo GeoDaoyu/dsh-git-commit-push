@@ -1,20 +1,21 @@
 {
-  "name": "dsh-git-commit",
+  "name": "dsh-git-commit-push",
   "version": "0.1.0",
   "description": "One git glyph in the DSH composer whose hover panel sends the four commit workflows: commit, split commit, push, and commit & push.",
   "type": "module",
   "icon": "icon.svg",
   "author": "geodaoyu",
   "license": "MIT",
-  "homepage": "https://github.com/geodaoyu/dsh-git-commit",
+  "homepage": "https://github.com/geodaoyu/dsh-git-commit-push",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/geodaoyu/dsh-git-commit.git"
+    "url": "git+https://github.com/geodaoyu/dsh-git-commit-push.git"
   },
   "bugs": {
-    "url": "https://github.com/geodaoyu/dsh-git-commit/issues"
+    "url": "https://github.com/geodaoyu/dsh-git-commit-push/issues"
   },
   "keywords": [
+    "dsh-plugin",
     "deepseek-harness",
     "dsh",
     "cordis",

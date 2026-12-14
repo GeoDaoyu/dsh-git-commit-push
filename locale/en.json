@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Commit buttons",
+    "title": "Git commit & push",
     "description": "One git branch glyph in the composer tool row; hovering it opens four actions — Commit, Split commit, Push, and Commit & push — and a click sends that phrase into the current conversation. The draft, its references and its attachments are left untouched. Every action costs a model turn, a click while the agent is working queues the message, and the glyph is hidden in a new empty conversation.",
     "detail": "README.en.md"
   }

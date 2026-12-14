@@ -1,4 +1,4 @@
-# dsh-git-commit
+# dsh-git-commit-push
 
 One git glyph in the composer tool row. Hovering it opens a panel with the four commit workflows:
 
@@ -15,7 +15,7 @@ Small commits keep review and revert easy; run `commit & push` when the work is 
 
 ```bash
 # with dsh on the PATH
-dsh plugin install-bundle /path/to/dsh-git-commit
+dsh plugin install-bundle /path/to/dsh-git-commit-push
 ```
 
 Or use **Plugins** > **Add plugin** in the DSH Web app and pick this directory. After installation the glyph appears at the left of the composer tool row, after the permission and Plan chips.

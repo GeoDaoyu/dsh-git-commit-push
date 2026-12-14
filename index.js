@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-git-commit.
+ * Host half of dsh-git-commit-push.
  *
  * The plugin owns no Host state and registers no service: the browser half
  * sends the phrase through the session's own prompt call, the same path the

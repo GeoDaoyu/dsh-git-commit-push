@@ -1,5 +1,5 @@
 /**
- * dsh-git-commit — browser half.
+ * dsh-git-commit-push — browser half.
  *
  * One git branch glyph in the composer tool row. Hovering it (or clicking it,
  * or pressing Enter on it) opens a small panel with the four commit workflows
@@ -22,14 +22,14 @@
  * containing block.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-git-commit',
+  id: 'dsh-git-commit-push',
   factory(require) {
     const React = require('react')
     const { createPortal } = require('react-dom')
     const h = React.createElement
     const { useEffect, useLayoutEffect, useRef, useState } = React
 
-    const NAME = 'dsh-git-commit'
+    const NAME = 'dsh-git-commit-push'
     const NS = 'gitCommit'
 
     /* How long the pointer must rest on the glyph before the panel opens, and
