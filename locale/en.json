@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Commit buttons",
-    "description": "Adds Commit and Commit & push buttons to the composer tool row. A click sends “commit” or “commit & push” as an ordinary message, the same path as typing it and pressing Enter, so the input-method shortcut is no longer needed. Every click costs a model turn, a click while the agent is working queues the message, and the buttons are hidden in a new empty conversation. They are disabled while the composer holds text or an attachment and while a message is being sent; the plugin never rewrites your draft and never sends attachments along.",
+    "description": "One git glyph in the composer tool row; hovering it opens four actions — Commit, Split commit, Push, and Commit & push — each sending its phrase to the agent as an ordinary message. Every action costs a model turn, a click while the agent is working queues the message, and the glyph is hidden in a new empty conversation. The items are disabled while the composer holds text or an attachment or while a message is being sent, and the panel says why; the plugin never rewrites your draft and never sends attachments along.",
     "detail": "README.en.md"
   }
 }

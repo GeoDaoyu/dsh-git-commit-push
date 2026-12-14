@@ -1,8 +1,15 @@
 # dsh-git-commit
 
-输入框工具栏里的 **提交** / **提交并推送** 两个按钮。点一下，就把 `commit` 或 `commit & push` 作为一条普通消息发给 agent——和你手打这两个词再按回车走的是同一条发送路径，只是不用再切输入法。
+输入框工具栏里的一个 git 图标。鼠标悬停在它上面，弹出一块面板，里面是四种提交流程：
 
-小步提交，方便 review 和回退；活儿干完了再来一次 `commit & push`。这两个动词天天用，值得各占一个按钮。
+| 动作 | 发送的消息 | 用在哪 |
+|---|---|---|
+| 提交 | `commit (one commit)` | 小任务，一次性提交全部改动 |
+| 拆分提交 | `commit (split into multiple commits)` | 大任务，拆成多个逻辑 commit |
+| 推送 | `push` | 已经提交过，只推送 |
+| 提交并推送 | `commit & push` | 还没提交，先提交再推送 |
+
+小步提交方便 review 和回退，活儿干完了再 `commit & push`。四个动作各占菜单里一行，点一下就走完。
 
 ## 安装
 
@@ -11,29 +18,30 @@
 dsh plugin install-bundle /path/to/dsh-git-commit
 ```
 
-或者用 DSH Web 的 **插件** > **添加插件**，选这个目录。安装后按钮出现在输入框工具栏左侧，权限/Plan 芯片右边。
+或者用 DSH Web 的 **插件** > **添加插件**，选这个目录。安装后图标出现在输入框工具栏左侧，权限/Plan 芯片右边。
 
 ## 用起来
 
-| 按钮 | 发送的消息 |
-|---|---|
-| 提交 | `commit` |
-| 提交并推送 | `commit & push` |
-
-- 输入框里有文字或附件时，两个按钮是禁用的：插件不会改写你正在写的草稿，也不会把你的附件顺手发出去。清空输入框后按钮恢复。
+- 鼠标悬停 220ms 弹出面板，移出图标和面板 180ms 后收起；鼠标从图标移到面板的路上不会误关。
+- 点击图标也能打开（触屏设备没有 hover），键盘聚焦后按 Enter 或方向键打开，方向键切换、Enter 执行、Esc 关闭并把焦点还给图标。
+- 面板里的动作只有在输入框为空、且没有正在发送的消息时才可用；否则四项禁用，面板顶部写明原因。插件不会改写草稿，也不会把附件顺手发出去。
 - agent 正在跑的时候点，消息进队列，等这一轮结束再执行。
-- 新开的空会话里不显示这两个按钮——那儿还没有可提交的东西。
+- 新开的空会话里不显示这个图标——那儿还没有可提交的东西。
 
 ## 想改指令原文
 
-改 `client.js` 顶部的两行：
+改 `client.js` 顶部的 `ACTIONS`：
 
 ```js
-const COMMIT = 'commit'
-const COMMIT_PUSH = 'commit & push'
+const ACTIONS = [
+  { id: 'commit', prompt: 'commit (one commit)' },
+  { id: 'split', prompt: 'commit (split into multiple commits)' },
+  { id: 'push', prompt: 'push' },
+  { id: 'commitPush', prompt: 'commit & push' },
+]
 ```
 
-按钮位置和文案在 `client.js` 的 `CommitActions` 和 `STYLES` 里；中英文案在同一个文件的 `zh` / `en` 字典里。
+`id` 对应 `zh` / `en` 字典里的标签和提示，别改；`prompt` 就是发给 agent 的原文。面板宽度在 `PANEL_WIDTH`。
 
 ## 边界
 
@@ -45,7 +53,7 @@ const COMMIT_PUSH = 'commit & push'
 
 ```
 index.js          Host 半边：空 apply，不注册任何服务
-client.js         浏览器半边：注册 conversation.input.left 的两个按钮
+client.js         浏览器半边：注册 conversation.input.left 的图标和面板
 cordis.patch.yml  插入一行插件
 locale/{zh,en}.json  插件管理器里的标题和说明
 ```
