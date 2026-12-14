@@ -74,7 +74,7 @@ window.__ModuleLoader__.load({
   padding: 0 9px;
   border: 0;
   background: transparent;
-  color: var(--dsw-alias-label-secondary);
+  color: var(--dsw-alias-label-primary);
   font-family: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -99,7 +99,6 @@ window.__ModuleLoader__.load({
   opacity: 0.5;
   cursor: default;
 }
-.dgc-group[data-empty] .dgc-btn { color: var(--dsw-alias-label-tertiary); }
 `
 
     /* ----------------------------------------------------------- component */
