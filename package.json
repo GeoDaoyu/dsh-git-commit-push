@@ -1,6 +1,6 @@
 {
   "name": "dsh-git-commit-push",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "One git glyph in the DSH composer whose hover panel sends the four commit workflows: commit, split commit, push, and commit & push.",
   "type": "module",
   "icon": "icon.svg",
