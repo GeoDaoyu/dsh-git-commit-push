@@ -20,7 +20,7 @@ Or use **Plugins** > **Add plugin** in the DSH Web app and pick this directory. 
 | Commit | `commit` |
 | Commit & push | `commit & push` |
 
-- An existing draft is preserved and sent above the phrase, not replaced.
+- Both buttons are disabled while the composer holds text or an attachment: the plugin never rewrites a draft you are writing, and never sends your attachments along with the phrase. Clear the composer and they re-enable.
 - A click while the agent is working queues the message behind the current turn.
 - The buttons are hidden in a new, empty conversation, where there is nothing to commit yet.
 
