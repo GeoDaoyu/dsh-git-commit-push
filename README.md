@@ -13,12 +13,13 @@
 
 ## 安装
 
+在 **插件 → 添加插件** 里搜索 `dsh-git-commit-push` 安装；或用 CLI：
+
 ```bash
-# 如果 dsh 已经在 PATH 里
-dsh plugin install-bundle /path/to/dsh-git-commit-push
+dsh plugin --profile web add dsh-git-commit-push
 ```
 
-或者用 DSH Web 的 **插件** > **添加插件**，选这个目录。安装后图标出现在输入框工具栏左侧，权限/Plan 芯片右边。
+装好后刷新页面。图标出现在输入框工具栏左侧，权限 / Plan 芯片右边。
 
 ## 用起来
 

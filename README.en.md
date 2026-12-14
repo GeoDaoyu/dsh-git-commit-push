@@ -13,12 +13,13 @@ Small commits keep review and revert easy; run `commit & push` when the work is 
 
 ## Install
 
+Use **Plugins** > **Add plugin** and search for `dsh-git-commit-push`, or:
+
 ```bash
-# with dsh on the PATH
-dsh plugin install-bundle /path/to/dsh-git-commit-push
+dsh plugin --profile web add dsh-git-commit-push
 ```
 
-Or use **Plugins** > **Add plugin** in the DSH Web app and pick this directory. After installation the glyph appears at the left of the composer tool row, after the permission and Plan chips.
+Refresh the page after installing. The glyph appears at the left of the composer tool row, after the permission and Plan chips.
 
 ## Use
 
