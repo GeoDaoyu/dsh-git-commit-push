@@ -1,0 +1,62 @@
+{
+  "name": "dsh-git-commit",
+  "version": "0.1.0",
+  "description": "Pair of one-click Commit and Commit & push buttons in the DSH composer that send the ritual git phrase to the agent without retyping it.",
+  "type": "module",
+  "icon": "icon.svg",
+  "author": "geodaoyu",
+  "license": "MIT",
+  "homepage": "https://github.com/geodaoyu/dsh-git-commit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geodaoyu/dsh-git-commit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/geodaoyu/dsh-git-commit/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "git",
+    "commit",
+    "push",
+    "composer",
+    "ui"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
