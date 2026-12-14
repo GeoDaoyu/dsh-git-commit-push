@@ -1,25 +1,20 @@
 /**
  * dsh-git-commit — browser half.
  *
- * One git glyph in the composer tool row. Hovering it (or clicking it, or
- * pressing Enter on it) opens a small panel with the four commit workflows of
- * a stepwise task:
+ * One git branch glyph in the composer tool row. Hovering it (or clicking it,
+ * or pressing Enter on it) opens a small panel with the four commit workflows
+ * of a stepwise task:
  *
  *   submit        commit (one commit)                  small task, one commit
  *   split submit  commit (split into multiple commits) big task, several commits
  *   push          push                                 already committed
  *   commit+push   commit & push                        commit, then push
  *
- * Every action writes its phrase into the draft and submits it through the
- * public `inputActions` face, so the message takes the ordinary send path — it
- * queues behind a running turn, clears the draft, and records a normal user
- * message. No Host state, no new Session events, and no model turn is spent
- * registering anything.
- *
- * The panel only acts on an empty composer: any text or attachment disables the
- * four items with a note, because `setDraft` replaces the whole draft
- * (flattening quote and reference chips) and a send would carry attachments
- * along. The plugin never rewrites a draft the user is working on.
+ * Every action sends its phrase straight into the session through the Session
+ * face (`binding.session.prompt` — the call the composer's own sink makes), so
+ * the ordinary admission and queue path applies while the composer is left
+ * completely alone: the draft, its chips and attachments, and any in-flight
+ * send are untouched. No Host state and no new Session events are involved.
  *
  * Placement follows the public slot contract only:
  *   - `conversation.input.left`  composer tool row, after the mode chips
@@ -43,9 +38,8 @@ window.__ModuleLoader__.load({
     const OPEN_DELAY_MS = 220
     const CLOSE_DELAY_MS = 180
 
-    /* A second click before the first message settles would send twice: the
-       items re-enable as soon as the next-turn queue accepts the message,
-       which can happen inside one double-click. */
+    /* A second click before the first message settles would send twice; the
+       session round-trip can be short enough to land inside one double-click. */
     const COOLDOWN_MS = 600
 
     const PANEL_WIDTH = 236
@@ -72,8 +66,6 @@ window.__ModuleLoader__.load({
       'push.hint': '已经提交过，只推送',
       commitPush: '提交并推送',
       'commitPush.hint': '提交后再推送',
-      busy: '正在发送，稍等',
-      dirty: '输入框里有内容，先清空',
     }
 
     const en = {
@@ -87,8 +79,6 @@ window.__ModuleLoader__.load({
       'push.hint': 'Already committed, push only',
       commitPush: 'Commit & push',
       'commitPush.hint': 'Commit, then push',
-      busy: 'A message is being sent',
-      dirty: 'Clear the composer first',
     }
 
     /* -------------------------------------------------------------- styles */
@@ -139,12 +129,6 @@ window.__ModuleLoader__.load({
   box-shadow: var(--dsw-elevation-prominent);
   color: var(--dsw-alias-label-primary);
 }
-.dgc-note {
-  padding: 4px 8px 6px;
-  font-size: 11px;
-  line-height: 16px;
-  color: var(--dsw-alias-label-tertiary);
-}
 .dgc-item {
   display: flex;
   flex-direction: column;
@@ -159,13 +143,12 @@ window.__ModuleLoader__.load({
   cursor: pointer;
 }
 @media (hover: hover) {
-  .dgc-item:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
+  .dgc-item:hover { background: var(--dsw-alias-interactive-bg-hover); }
 }
 .dgc-item:focus-visible {
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: -2px;
 }
-.dgc-item:disabled { opacity: 0.5; cursor: default; }
 .dgc-item-label {
   color: var(--dsw-alias-label-primary);
   font-size: 13px;
@@ -181,36 +164,36 @@ window.__ModuleLoader__.load({
 
     /* ----------------------------------------------------------- component */
 
-    /** The commit graph mark: one node on a line, the shape git draws for a commit. */
+    /** The git branch mark: a trunk with its two nodes and a fork to a third. */
     function CommitGlyph() {
       return h('svg', { viewBox: '0 0 16 16', width: 16, height: 16, fill: 'none', 'aria-hidden': 'true' },
         h('path', {
-          d: 'M8 1.8v3.4M8 10.8v3.4',
+          d: 'M5.2 3.2v9.6',
           stroke: 'currentColor',
-          'stroke-width': 1.7,
+          'stroke-width': 1.6,
           'stroke-linecap': 'round',
         }),
-        h('circle', {
-          cx: 8,
-          cy: 8,
-          r: 2.6,
+        h('path', {
+          d: 'M5.2 9.6c0-2.2 1.7-3.4 3.6-3.4h1.6',
           stroke: 'currentColor',
-          'stroke-width': 1.7,
-        }))
+          'stroke-width': 1.6,
+          'stroke-linecap': 'round',
+        }),
+        h('circle', { cx: 5.2, cy: 2.8, r: 1.9, fill: 'currentColor' }),
+        h('circle', { cx: 5.2, cy: 13.2, r: 1.9, fill: 'currentColor' }),
+        h('circle', { cx: 10.9, cy: 6.2, r: 1.9, fill: 'currentColor' }))
     }
 
     /**
      * The glyph plus its hover panel, rendered from standard Session slot props.
-     * @param props - standard Session props plus the `gitCommit` copy.
+     * @param props - standard Session props, the Client context, and the copy.
      */
-    function CommitMenu({ t, inputActions, useSession, useInput }) {
+    function CommitMenu({ t, ctx, sessionId, useSession }) {
       // A blank Session has no staged work yet; the ritual starts once the
       // conversation has a working directory and something happened in it.
       const blank = useSession(state => state.blank)
-      const phase = useInput(state => state.phase)
-      const draft = useInput(state => state.draft)
-      const attachments = useInput(state => state.attachmentIds.length)
       const lastSend = useRef(0)
+      const pending = useRef(false)
       const [open, setOpen] = useState(false)
       const [placement, setPlacement] = useState(undefined)
       const triggerRef = useRef(null)
@@ -282,13 +265,13 @@ window.__ModuleLoader__.load({
         }
       }, [open])
 
-      // A keyboard open moves focus to the first enabled item; a mouse open
-      // leaves the caret in the composer.
+      // A keyboard open moves focus to the first item; a mouse open leaves the
+      // caret in the composer.
       useLayoutEffect(() => {
         if (!open || !focusFirst.current || placement === undefined) return
         focusFirst.current = false
         const wrap = wrapRef.current
-        const first = wrap === null ? null : wrap.querySelector('.dgc-item:not(:disabled)')
+        const first = wrap === null ? null : wrap.querySelector('.dgc-item')
         if (first !== null) first.focus()
       }, [open, placement])
 
@@ -304,20 +287,17 @@ window.__ModuleLoader__.load({
         return () => document.removeEventListener('pointerdown', onDown, true)
       }, [open])
 
-      if (blank === true || inputActions === undefined) return null
-
-      const sending = phase === 'adjudicating' || phase === 'submitting' || phase === 'sending'
-      const dirty = draft.trim() !== '' || attachments > 0
-      const locked = sending || dirty
-      const note = sending ? t('busy') : dirty ? t('dirty') : undefined
+      if (blank === true) return null
 
       const send = (prompt) => {
-        if (locked) return
         const now = Date.now()
-        if (now - lastSend.current < COOLDOWN_MS) return
+        if (pending.current || now - lastSend.current < COOLDOWN_MS) return
+        const binding = sessionId === undefined ? undefined : ctx.sessions.binding(sessionId)
+        if (binding === undefined) return
         lastSend.current = now
-        inputActions.setDraft(prompt)
-        inputActions.submit()
+        pending.current = true
+        const settle = () => { pending.current = false }
+        binding.session.prompt([{ type: 'text', text: prompt }], 'queue').then(settle, settle)
         closeNow()
       }
 
@@ -406,13 +386,11 @@ window.__ModuleLoader__.load({
           'aria-label': t('menu'),
           onKeyDown: onPanelKeyDown,
         },
-          note === undefined ? null : h('div', { className: 'dgc-note' }, note),
           ACTIONS.map(action => h('button', {
             key: action.id,
             type: 'button',
             role: 'menuitem',
             className: 'dgc-item',
-            disabled: locked,
             onClick: () => { send(action.prompt) },
           },
             h('span', { className: 'dgc-item-label' }, t(action.id)),
@@ -435,7 +413,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale'],
+      inject: ['slots', 'locale', 'sessions'],
       apply(ctx) {
         ctx.effect(() => mountStyles(), `${NAME}: styles`)
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), `${NAME}: dictionaries`)
@@ -445,7 +423,7 @@ window.__ModuleLoader__.load({
           id: 'git-commit',
           order: 50,
           locale: NS,
-        }, CommitMenu))
+        }, props => h(CommitMenu, { ...props, ctx })))
       },
     }
   },

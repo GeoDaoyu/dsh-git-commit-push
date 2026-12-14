@@ -24,7 +24,7 @@ Or use **Plugins** > **Add plugin** in the DSH Web app and pick this directory. 
 
 - Hovering the glyph for 220ms opens the panel; leaving the glyph and the panel for 180ms closes it, and crossing from the glyph into the panel does not close it.
 - Clicking the glyph also opens it (touch screens have no hover); with keyboard focus, Enter or ArrowDown opens it, arrow keys move, Enter runs, Escape closes and returns focus to the glyph.
-- The four items are enabled only while the composer is empty and no message is being sent; otherwise they are disabled and the panel states why. The plugin never rewrites a draft and never sends attachments along.
+- An action sends its phrase straight into the current conversation, without going through the composer: whatever you are typing, its references and attachments, and any message already being sent all stay untouched.
 - A click while the agent is working queues the message behind the current turn.
 - The glyph is hidden in a new, empty conversation, where there is nothing to commit yet.
 

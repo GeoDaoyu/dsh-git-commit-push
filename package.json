@@ -1,7 +1,7 @@
 {
   "name": "dsh-git-commit",
   "version": "0.1.0",
-  "description": "Pair of one-click Commit and Commit & push buttons in the DSH composer that send the ritual git phrase to the agent without retyping it.",
+  "description": "One git glyph in the DSH composer whose hover panel sends the four commit workflows: commit, split commit, push, and commit & push.",
   "type": "module",
   "icon": "icon.svg",
   "author": "geodaoyu",
