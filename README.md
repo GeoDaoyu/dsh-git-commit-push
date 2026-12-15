@@ -1,15 +1,16 @@
 # dsh-git-commit-push
 
-输入框工具栏里的一个 git 图标。鼠标悬停在它上面，弹出一块面板，里面是四种提交流程：
+输入框工具栏里的一个 git 图标。鼠标悬停在它上面，弹出一块面板，里面是三种提交流程：
 
 | 动作 | 发送的消息 | 用在哪 |
 |---|---|---|
 | 提交 | `commit (one commit)` | 小任务，一次性提交全部改动 |
 | 拆分提交 | `commit (split into multiple commits)` | 大任务，拆成多个逻辑 commit |
-| 推送 | `push` | 已经提交过，只推送 |
-| 提交并推送 | `commit & push` | 还没提交，先提交再推送 |
+| 推送 | `push` | 有未提交的改动就先提交，再推送 |
 
-小步提交方便 review 和回退，活儿干完了再 `commit & push`。四个动作各占菜单里一行，点一下就走完。
+小步提交方便 review 和回退，活儿干完了再 `push`。三个动作各占菜单里一行，点一下就走完。
+
+推送不区分仓库状态：有未提交的改动时 agent 会先提交再推，没有就直接推。
 
 ## 安装
 
@@ -38,7 +39,6 @@ const ACTIONS = [
   { id: 'commit', prompt: 'commit (one commit)' },
   { id: 'split', prompt: 'commit (split into multiple commits)' },
   { id: 'push', prompt: 'push' },
-  { id: 'commitPush', prompt: 'commit & push' },
 ]
 ```
 

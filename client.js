@@ -2,13 +2,12 @@
  * dsh-git-commit-push — browser half.
  *
  * One git branch glyph in the composer tool row. Hovering it (or clicking it,
- * or pressing Enter on it) opens a small panel with the four commit workflows
+ * or pressing Enter on it) opens a small panel with the three commit workflows
  * of a stepwise task:
  *
  *   submit        commit (one commit)                  small task, one commit
  *   split submit  commit (split into multiple commits) big task, several commits
- *   push          push                                 already committed
- *   commit+push   commit & push                        commit, then push
+ *   push          push                                 commit if needed, then push
  *
  * Every action sends its phrase straight into the session through the Session
  * face (`binding.session.prompt` — the call the composer's own sink makes), so
@@ -52,7 +51,6 @@ window.__ModuleLoader__.load({
       { id: 'commit', prompt: 'commit (one commit)' },
       { id: 'split', prompt: 'commit (split into multiple commits)' },
       { id: 'push', prompt: 'push' },
-      { id: 'commitPush', prompt: 'commit & push' },
     ]
 
     const zh = {
@@ -63,9 +61,7 @@ window.__ModuleLoader__.load({
       split: '拆分提交',
       'split.hint': '拆成多个逻辑 commit',
       push: '推送',
-      'push.hint': '已经提交过，只推送',
-      commitPush: '提交并推送',
-      'commitPush.hint': '提交后再推送',
+      'push.hint': '有未提交的改动就先提交，再推送',
     }
 
     const en = {
@@ -76,9 +72,7 @@ window.__ModuleLoader__.load({
       split: 'Split commit',
       'split.hint': 'Several logical commits',
       push: 'Push',
-      'push.hint': 'Already committed, push only',
-      commitPush: 'Commit & push',
-      'commitPush.hint': 'Commit, then push',
+      'push.hint': 'Commit anything pending, then push',
     }
 
     /* -------------------------------------------------------------- styles */

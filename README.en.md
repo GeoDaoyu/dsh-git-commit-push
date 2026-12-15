@@ -1,15 +1,16 @@
 # dsh-git-commit-push
 
-One git glyph in the composer tool row. Hovering it opens a panel with the four commit workflows:
+One git glyph in the composer tool row. Hovering it opens a panel with the three commit workflows:
 
 | Action | Message it sends | When |
 |---|---|---|
 | Commit | `commit (one commit)` | Small task: one commit for all current changes |
 | Split commit | `commit (split into multiple commits)` | Big task: several logical commits |
-| Push | `push` | Already committed, push only |
-| Commit & push | `commit & push` | Not committed yet: commit, then push |
+| Push | `push` | Commit anything pending, then push |
 
-Small commits keep review and revert easy; run `commit & push` when the work is done. Each action is one line in the panel and one click.
+Small commits keep review and revert easy; run `push` when the work is done. Each action is one line in the panel and one click.
+
+`push` does not care about repository state: when changes are still uncommitted the agent commits them first, otherwise it pushes as-is.
 
 ## Install
 
@@ -38,7 +39,6 @@ const ACTIONS = [
   { id: 'commit', prompt: 'commit (one commit)' },
   { id: 'split', prompt: 'commit (split into multiple commits)' },
   { id: 'push', prompt: 'push' },
-  { id: 'commitPush', prompt: 'commit & push' },
 ]
 ```
 
