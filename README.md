@@ -1,12 +1,12 @@
 # dsh-git-commit-push
 
-输入框工具栏里的一个 git 图标。鼠标悬停在它上面，弹出一块面板，里面是三种提交流程：
+输入框工具栏里的一个 git 图标。点一下，弹出一块面板，里面是三种提交流程：
 
 | 动作 | 发送的消息 | 用在哪 |
 |---|---|---|
-| 提交 | `commit (one commit)` | 小任务，一次性提交全部改动 |
-| 拆分提交 | `commit (split into multiple commits)` | 大任务，拆成多个逻辑 commit |
-| 推送 | `push` | 有未提交的改动就先提交，再推送 |
+| 提交 | `commit all current changes in one commit` | 小任务，一次性提交全部改动 |
+| 拆分提交 | `split all current changes into logical commits` | 大任务，拆成多个逻辑 commit |
+| 推送 | `commit any pending changes, then push` | 有未提交的改动就先提交，再推送 |
 
 小步提交方便 review 和回退，活儿干完了再 `push`。三个动作各占菜单里一行，点一下就走完。
 
@@ -24,9 +24,10 @@ dsh plugin --profile web add dsh-git-commit-push
 
 ## 用起来
 
-- 鼠标悬停 220ms 弹出面板，移出图标和面板 180ms 后收起；鼠标从图标移到面板的路上不会误关。
-- 点击图标也能打开（触屏设备没有 hover），键盘聚焦后按 Enter 或方向键打开，方向键切换、Enter 执行、Esc 关闭并把焦点还给图标。
-- 动作直接把短句发进当前会话，不经过输入框：你在输入框里正在写的内容、@ 引用、引用块和附件都保持原样，发送中的那条消息也不受影响。
+- 点图标打开面板；再点一次、点面板外或按 Esc 关闭。打开后焦点落在第一个动作上。
+- 键盘聚焦图标后按 Enter 或空格打开；按 ↓ / ↑ 也能打开并聚焦首 / 末动作。面板里方向键在动作间切换，Enter 执行，Esc 关闭并把焦点还给图标。
+- 动作直接把对应指令发进当前会话，不经过输入框：你在输入框里正在写的内容、@ 引用、引用块和附件都保持原样，发送中的那条消息也不受影响。
+- 发送失败时面板保持打开并显示原因，可以直接重试。
 - agent 正在跑的时候点，消息进队列，等这一轮结束再执行。
 - 新开的空会话里不显示这个图标——那儿还没有可提交的东西。
 
@@ -36,9 +37,9 @@ dsh plugin --profile web add dsh-git-commit-push
 
 ```js
 const ACTIONS = [
-  { id: 'commit', prompt: 'commit (one commit)' },
-  { id: 'split', prompt: 'commit (split into multiple commits)' },
-  { id: 'push', prompt: 'push' },
+  { id: 'commit', prompt: 'commit all current changes in one commit' },
+  { id: 'split', prompt: 'split all current changes into logical commits' },
+  { id: 'push', prompt: 'commit any pending changes, then push' },
 ]
 ```
 
@@ -46,7 +47,7 @@ const ACTIONS = [
 
 ## 边界
 
-- 每次点击都是一次真实的消息发送，会花一次模型轮次。插件不判断仓库里有没有未提交的改动，也不判断有没有未推送的提交。
+- 每次执行动作都是一次真实的消息发送，会花一次模型轮次。插件不判断仓库里有没有未提交的改动，也不判断有没有未推送的提交。
 - 插件自己不跑 git，提交信息、暂存范围、推哪个分支都由 agent 按当时的上下文决定。
 - 需要 DSH 0.3.0-rc.2 及以上（仅 0.3.x）。
 - 只在 Web 端的输入框工具栏里出现。
