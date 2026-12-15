@@ -48,6 +48,7 @@ const ACTIONS = [
 
 - Every click is a real message and costs a model turn. The plugin does not inspect the repository: it cannot tell whether there is anything to commit or push.
 - The plugin never runs git itself. The commit message, the staging scope, and the pushed branch are the agent's decision from the current context.
+- Requires DSH 0.3.0-rc.2 or later within 0.3.x.
 - Web only, in the composer tool row.
 
 ## Layout
