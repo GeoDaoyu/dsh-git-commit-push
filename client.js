@@ -127,7 +127,6 @@ window.__ModuleLoader__.load({
 @media (hover: hover) {
   .dgc-trigger:hover, .dgc-trigger[data-open] {
     background: var(--dsw-alias-interactive-bg-hover);
-    color: var(--dsw-alias-label-primary);
   }
 }
 .dgc-trigger:focus-visible {
