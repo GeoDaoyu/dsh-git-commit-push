@@ -1,6 +1,6 @@
 # dsh-git-commit-push
 
-One git glyph in the composer tool row. Clicking it opens a panel with the three commit workflows:
+One git glyph and a "Commit & push" label in the composer tool row. Clicking it opens a panel with the three commit workflows:
 
 | Action | Message it sends | When |
 |---|---|---|
@@ -20,16 +20,17 @@ Use **Plugins** > **Add plugin** and search for `dsh-git-commit-push`, or:
 dsh plugin --profile web add dsh-git-commit-push
 ```
 
-Refresh the page after installing. The glyph appears at the left of the composer tool row, after the permission and Plan chips.
+Refresh the page after installing. The glyph and its label appear at the left of the composer tool row, after the permission and Plan chips.
 
 ## Use
 
-- Clicking the glyph opens the panel; clicking it again, clicking outside, or pressing Escape closes it. Opening moves focus to the first action.
-- With keyboard focus, Enter or Space opens the panel; ArrowDown and ArrowUp also open it and focus the first or last action. Arrow keys move inside the panel, Enter runs, Escape closes and returns focus to the glyph.
+- Clicking the entry opens the panel; clicking it again, clicking outside, or pressing Escape closes it. Opening moves focus to the first action.
+- With keyboard focus, Enter or Space opens the panel; ArrowDown and ArrowUp also open it and focus the first or last action. Arrow keys move inside the panel, Enter runs, Escape closes and returns focus to the entry.
 - An action sends its instruction straight into the current conversation, without going through the composer: whatever you are typing, its references and attachments, and any message already being sent all stay untouched.
 - If sending fails, the panel stays open and shows the reason so you can retry.
 - A click while the agent is working queues the message behind the current turn.
-- The glyph is hidden in a new, empty conversation, where there is nothing to commit yet.
+- The entry is hidden in a new, empty conversation, where there is nothing to commit yet.
+- In a narrow composer the label collapses and only the glyph remains.
 
 ## Change the instruction
 
@@ -56,7 +57,7 @@ const ACTIONS = [
 
 ```
 index.js         Host half: empty apply, registers no service
-client.js        Browser half: registers the glyph and panel on conversation.input.left
+client.js        Browser half: registers the glyph, label, and panel on conversation.input.left
 cordis.patch.yml Inserts one plugin row
 locale/{zh,en}.json  Plugin Manager title and description
 ```

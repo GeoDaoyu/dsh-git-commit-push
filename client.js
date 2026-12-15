@@ -1,9 +1,9 @@
 /**
  * dsh-git-commit-push — browser half.
  *
- * One git branch glyph in the composer tool row. Clicking it (or activating
- * it from the keyboard) opens a small panel with the three commit workflows of
- * a stepwise task:
+ * One git branch glyph with a short "Commit & push" label in the composer tool
+ * row. Clicking it (or activating it from the keyboard) opens a small panel
+ * with the three commit workflows of a stepwise task:
  *
  *   submit        commit all current changes in one commit
  *   split submit  split all current changes into logical commits
@@ -58,7 +58,7 @@ window.__ModuleLoader__.load({
     }
 
     const zh = {
-      trigger: 'Git 动作',
+      trigger: '提交推送',
       'trigger.tooltip': '选一个动作：提交、拆分提交或推送',
       menu: 'Git 动作',
       commit: '提交',
@@ -73,7 +73,7 @@ window.__ModuleLoader__.load({
     }
 
     const en = {
-      trigger: 'Git actions',
+      trigger: 'Commit & push',
       'trigger.tooltip': 'Pick an action: commit, split commit, or push',
       menu: 'Git actions',
       commit: 'Commit',
@@ -89,22 +89,40 @@ window.__ModuleLoader__.load({
 
     /* -------------------------------------------------------------- styles */
 
-    /* The glyph wears the same 28px square as the mode chips; the panel copies
-       the host menu surface (same tokens as the schedule panel) so it follows
-       light and dark without a second palette. */
+    /* The trigger wears the same 28px height and label typography as the mode
+       chips; the panel copies the host menu surface (same tokens as the
+       schedule panel) so it follows light and dark without a second palette. */
     const STYLES = `
 .dgc-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 28px;
+  gap: 4px;
+  min-width: 28px;
   height: 28px;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--dsw-radius-sm);
   background: transparent;
   color: var(--dsw-alias-label-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
   cursor: pointer;
+}
+.dgc-trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The mode chips drop their labels in a narrow composer; collapse this label
+   at the same point so the row keeps fitting. */
+@container (max-width: 460px) {
+  .dgc-trigger { padding: 0 6px; }
+  .dgc-trigger-label { display: none; }
 }
 @media (hover: hover) {
   .dgc-trigger:hover, .dgc-trigger[data-open] {
@@ -396,7 +414,9 @@ window.__ModuleLoader__.load({
         title: t('trigger.tooltip'),
         onClick: toggle,
         onKeyDown: onTriggerKeyDown,
-      }, h(CommitGlyph))
+      },
+        h(CommitGlyph),
+        h('span', { className: 'dgc-trigger-label' }, t('trigger')))
 
       if (!open) return trigger
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Git commit & push",
-    "description": "One git branch glyph in the composer tool row; clicking it opens three actions — Commit, Split commit, and Push. Choosing one sends its instruction into the current conversation. Push commits anything pending first. The draft, its references and its attachments are left untouched. Every action costs a model turn, a click while the agent is working queues the message, and the glyph is hidden in a new empty conversation.",
+    "description": "A git branch glyph and its \"Commit & push\" label in the composer tool row; clicking opens three actions — Commit, Split commit, and Push. Choosing one sends its instruction into the current conversation. Push commits anything pending first. The draft, its references and its attachments are left untouched. Every action costs a model turn, a click while the agent is working queues the message, the entry is hidden in a new empty conversation, and the label collapses to the glyph in a narrow composer.",
     "detail": "README.en.md"
   }
 }
