@@ -4,9 +4,9 @@ One git glyph and a "Commit & push" label in the composer tool row. Clicking it 
 
 | Action | Message it sends | When |
 |---|---|---|
-| Commit | `commit all current changes in one commit` | Small task: one commit for all current changes |
-| Split commit | `split all current changes into logical commits` | Big task: several logical commits |
-| Push | `commit any pending changes, then push` | Commit anything pending, then push |
+| Commit | `commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Small task: one commit for all current changes |
+| Split commit | `split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Big task: several logical commits |
+| Push | `commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Commit anything pending, then push |
 
 Small commits keep review and revert easy; run `push` when the work is done. Each action is one line in the panel and one click.
 
@@ -38,9 +38,9 @@ Edit `ACTIONS` at the top of `client.js`:
 
 ```js
 const ACTIONS = [
-  { id: 'commit', prompt: 'commit all current changes in one commit' },
-  { id: 'split', prompt: 'split all current changes into logical commits' },
-  { id: 'push', prompt: 'commit any pending changes, then push' },
+  { id: 'commit', prompt: 'commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
+  { id: 'split', prompt: 'split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
+  { id: 'push', prompt: 'commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
 ]
 ```
 

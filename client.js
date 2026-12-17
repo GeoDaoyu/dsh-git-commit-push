@@ -5,9 +5,9 @@
  * row. Clicking it (or activating it from the keyboard) opens a small panel
  * with the three commit workflows of a stepwise task:
  *
- *   submit        commit all current changes in one commit
- *   split submit  split all current changes into logical commits
- *   push          commit any pending changes, then push
+ *   submit        commit only this Session's changes in one commit
+ *   split submit  split only this Session's changes into logical commits
+ *   push          commit only this Session's changes, then push
  *
  * Every action sends its instruction straight into the session through the Session
  * face (`binding.session.prompt` — the call the composer's own sink makes), so
@@ -43,9 +43,9 @@ window.__ModuleLoader__.load({
     /* The exact text each item sends. Change a prompt here to change the
        instruction; nothing else in the plugin depends on the wording. */
     const ACTIONS = [
-      { id: 'commit', prompt: 'commit all current changes in one commit' },
-      { id: 'split', prompt: 'split all current changes into logical commits' },
-      { id: 'push', prompt: 'commit any pending changes, then push' },
+      { id: 'commit', prompt: 'commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
+      { id: 'split', prompt: 'split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
+      { id: 'push', prompt: 'commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
     ]
 
     /** Human text for one Remote failure or thrown error. */

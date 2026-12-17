@@ -4,9 +4,9 @@
 
 | 动作 | 发送的消息 | 用在哪 |
 |---|---|---|
-| 提交 | `commit all current changes in one commit` | 小任务，一次性提交全部改动 |
-| 拆分提交 | `split all current changes into logical commits` | 大任务，拆成多个逻辑 commit |
-| 推送 | `commit any pending changes, then push` | 有未提交的改动就先提交，再推送 |
+| 提交 | `commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | 小任务，一次性提交全部改动 |
+| 拆分提交 | `split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | 大任务，拆成多个逻辑 commit |
+| 推送 | `commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | 有未提交的改动就先提交，再推送 |
 
 小步提交方便 review 和回退，活儿干完了再 `push`。三个动作各占菜单里一行，点一下就走完。
 
@@ -38,9 +38,9 @@ dsh plugin --profile web add dsh-git-commit-push
 
 ```js
 const ACTIONS = [
-  { id: 'commit', prompt: 'commit all current changes in one commit' },
-  { id: 'split', prompt: 'split all current changes into logical commits' },
-  { id: 'push', prompt: 'commit any pending changes, then push' },
+  { id: 'commit', prompt: 'commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
+  { id: 'split', prompt: 'split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
+  { id: 'push', prompt: 'commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
 ]
 ```
 
