@@ -139,17 +139,42 @@ window.__ModuleLoader__.load({
   box-sizing: border-box;
 }
 .dgc-panel {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 2px;
   box-sizing: border-box;
   padding: 6px;
-  border-radius: 14px;
-  background: var(--dsw-specific-menu);
-  backdrop-filter: var(--dsw-menu-backdrop-filter);
+  border-radius: var(--dsw-radius-lg);
   --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
   box-shadow: var(--dsw-elevation-prominent);
   color: var(--dsw-alias-label-primary);
+}
+/* Same layers as the host permission menu (ui-primitives MenuSurface): the
+   material paints the translucent menu fill, and the backing is the opaque
+   page color behind it. The host shows that backing only for macOS native
+   vibrancy; touch devices show it too so chat text cannot show through the
+   text-only action rows. */
+.dgc-material,
+.dgc-backing {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dgc-material {
+  z-index: -1;
+  background: var(--dsw-menu-surface-fill);
+  backdrop-filter: var(--dsw-menu-backdrop-filter);
+}
+.dgc-backing {
+  z-index: -2;
+  display: none;
+  background: var(--dsw-alias-bg-base);
+}
+@media (hover: none), (pointer: coarse) {
+  .dgc-backing { display: block; }
 }
 .dgc-menu {
   display: flex;
@@ -435,7 +460,9 @@ window.__ModuleLoader__.load({
         className: 'dgc-panel-wrap',
         style: wrapStyle,
       },
-        h('div', { className: 'dgc-panel' },
+        h('div', { className: 'dgc-panel', 'data-menu-material': 'translucent' },
+          h('div', { className: 'dgc-material', 'aria-hidden': 'true' }),
+          h('div', { className: 'dgc-backing', 'aria-hidden': 'true' }),
           h('div', {
             className: 'dgc-menu',
             role: 'menu',
