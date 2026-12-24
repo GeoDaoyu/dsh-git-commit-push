@@ -147,7 +147,8 @@ window.__ModuleLoader__.load({
   box-sizing: border-box;
   padding: 6px;
   border-radius: var(--dsw-radius-lg);
-  --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
+  /* Same l4 card stroke as the DingTalk and schedule-send composer popovers. */
+  --dsw-elevation-stroke-color: var(--dsw-alias-border-l4);
   box-shadow: var(--dsw-elevation-prominent);
   color: var(--dsw-alias-label-primary);
 }
