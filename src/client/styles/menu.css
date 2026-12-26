@@ -1,0 +1,105 @@
+.dgc-panel-wrap {
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+}
+.dgc-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: var(--dsw-radius-lg);
+  /* Same l4 card stroke as the DingTalk and schedule-send composer popovers. */
+  --dsw-elevation-stroke-color: var(--dsw-alias-border-l4);
+  box-shadow: var(--dsw-elevation-prominent);
+  color: var(--dsw-alias-label-primary);
+}
+/* Same layers as the host permission menu (ui-primitives MenuSurface): the
+   material paints the translucent menu fill, and the backing is the opaque
+   page color behind it. The host shows that backing only for macOS native
+   vibrancy; touch devices show it too so chat text cannot show through the
+   text-only action rows. */
+.dgc-material,
+.dgc-backing {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dgc-material {
+  z-index: -1;
+  background: var(--dsw-menu-surface-fill);
+  backdrop-filter: var(--dsw-menu-backdrop-filter);
+}
+.dgc-backing {
+  z-index: -2;
+  display: none;
+  background: var(--dsw-alias-bg-base);
+}
+@media (hover: none), (pointer: coarse) {
+  .dgc-backing { display: block; }
+}
+.dgc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dgc-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dgc-item:hover:not([aria-disabled='true']) { background: var(--dsw-alias-interactive-bg-hover); }
+}
+.dgc-item[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.5;
+}
+.dgc-item:focus-visible {
+  outline: none;
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+.dgc-item-label {
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.dgc-item-hint {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 16px;
+}
+.dgc-status {
+  padding: 4px 8px 2px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dgc-error {
+  padding: 4px 8px 2px;
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.dgc-error-detail {
+  display: block;
+  margin-top: 2px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 16px;
+}

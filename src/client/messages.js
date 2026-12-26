@@ -1,0 +1,31 @@
+/** Locale dictionaries for the composer menu and its actions. */
+export const messages = {
+  zh: {
+    trigger: '提交推送',
+    'trigger.tooltip': '选一个动作：提交、拆分提交或推送',
+    menu: 'Git 动作',
+    commit: '提交',
+    'commit.hint': '一次性提交本会话的全部改动',
+    split: '拆分提交',
+    'split.hint': '把本会话的改动拆成多个逻辑 commit',
+    push: '推送',
+    'push.hint': '本会话有未提交的改动就先提交，再推送',
+    sending: '正在发送…',
+    'error.send': '发送失败，请重试',
+    'error.session': '当前会话不可用',
+  },
+  en: {
+    trigger: 'Commit & push',
+    'trigger.tooltip': 'Pick an action: commit, split commit, or push',
+    menu: 'Git actions',
+    commit: 'Commit',
+    'commit.hint': "One commit for this session's changes",
+    split: 'Split commit',
+    'split.hint': "Several logical commits for this session's changes",
+    push: 'Push',
+    'push.hint': "Commit this session's pending changes, then push",
+    sending: 'Sending…',
+    'error.send': 'Could not send, please retry',
+    'error.session': 'This conversation is unavailable',
+  },
+}

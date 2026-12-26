@@ -4,9 +4,9 @@ One git glyph and a "Commit & push" label in the composer tool row. Clicking it 
 
 | Action | Message it sends | When |
 |---|---|---|
-| Commit | `commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Small task: one commit for all current changes |
-| Split commit | `split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Big task: several logical commits |
-| Push | `commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Commit anything pending, then push |
+| Commit | `commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Small task: one commit for this session's changes |
+| Split commit | `split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Big task: several logical commits for this session's changes |
+| Push | `commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | Commit this session's pending changes, then push |
 
 Small commits keep review and revert easy; run `push` when the work is done. Each action is one line in the panel and one click.
 
@@ -25,7 +25,7 @@ Refresh the page after installing. The glyph and its label appear at the left of
 ## Use
 
 - Clicking the entry opens the panel; clicking it again, clicking outside, or pressing Escape closes it. Opening moves focus to the first action.
-- With keyboard focus, Enter or Space opens the panel; ArrowDown and ArrowUp also open it and focus the first or last action. Arrow keys move inside the panel, Enter runs, Escape closes and returns focus to the entry.
+- With keyboard focus, Enter or Space opens the panel; ArrowDown and ArrowUp also open it and focus the first or last action. Arrow keys move inside the panel, Enter runs, Escape closes and returns focus to the entry. Tab settles the focused row just like Enter, Shift+Tab closes, and Tab on the entry enters the first row.
 - An action sends its instruction straight into the current conversation, without going through the composer: whatever you are typing, its references and attachments, and any message already being sent all stay untouched.
 - If sending fails, the panel stays open and shows the reason so you can retry.
 - A click while the agent is working queues the message behind the current turn.
@@ -34,17 +34,17 @@ Refresh the page after installing. The glyph and its label appear at the left of
 
 ## Change the instruction
 
-Edit `ACTIONS` at the top of `client.js`:
+Edit `ACTIONS` in `src/client/actions.js`:
 
 ```js
-const ACTIONS = [
+export const ACTIONS = [
   { id: 'commit', prompt: 'commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
   { id: 'split', prompt: 'split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
   { id: 'push', prompt: 'commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
 ]
 ```
 
-`id` keys the label and hint in the `zh` / `en` dictionaries; `prompt` is the text sent to the agent. Panel width is `PANEL_WIDTH`.
+`id` keys the label and hint in the `zh` / `en` dictionaries in `src/client/messages.js`; `prompt` is the text sent to the agent. Panel width is `PANEL_WIDTH` in `src/client/constants.js`.
 
 ## Limits
 
@@ -56,11 +56,35 @@ const ACTIONS = [
 ## Layout
 
 ```
-index.js         Host half: empty apply, registers no service
-client.js        Browser half: registers the glyph, label, and panel on conversation.input.left
-cordis.patch.yml Inserts one plugin row
-locale/{zh,en}.json  Plugin Manager title and description
+index.js                Host half: empty apply, registers no service
+src/client/index.jsx    Browser entry: registers the slot, dictionaries, and styles
+src/client/components/  CommitMenu, CommitMenuPanel, and glyph
+src/client/styles/      Trigger and menu CSS
+src/client/actions.js   The three actions and their fixed instructions
+src/client/constants.js Cooldown and menu size
+src/client/messages.js  zh / en copy
+src/client/hooks/       Menu placement hook
+src/client/lib/         Placement and error-text helpers
+client.js               Browser bundle generated by scripts/build.mjs; do not edit
+scripts/build.mjs       esbuild bundle script
+test/                   node:test tests
+cordis.patch.yml        Inserts one plugin row
+locale/{zh,en}.json     Plugin Manager title and description
 ```
+
+## Development
+
+The DSH browser module loader serves one `./client` file, so the source is split under `src/client` and esbuild bundles it into `client.js`. Do not edit `client.js` directly.
+
+```bash
+npm install
+npm run build     # write client.js
+npm run watch     # rebuild when src/client changes
+npm test
+npm run check     # node --check index.js and client.js
+```
+
+A local directory install is a symlink; rebuild and refresh the page after editing source. Reinstall from the Plugins page after changing `package.json` or adding a file.
 
 ## License
 
