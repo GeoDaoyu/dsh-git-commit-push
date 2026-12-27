@@ -2,13 +2,15 @@
 
 输入框工具栏里的一个 git 图标和「提交推送」标签。点一下，弹出一块面板，里面是三种提交流程：
 
-| 动作 | 发送的消息 | 用在哪 |
+| 动作 | 中文界面发送的提示词 | 用在哪 |
 |---|---|---|
-| 提交 | `commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | 小任务，一次性提交本会话的全部改动 |
-| 拆分提交 | `split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | 大任务，把本会话的改动拆成多个逻辑 commit |
-| 推送 | `commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a` | 本会话有未提交的改动就先提交，再推送 |
+| 提交 | `只把本次会话中做出的改动提交成一个 commit；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a` | 小任务，一次性提交本会话的全部改动 |
+| 拆分提交 | `只把本次会话中做出的改动拆成多个逻辑 commit；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a` | 大任务，把本会话的改动拆成多个逻辑 commit |
+| 推送 | `只把本次会话中做出的改动提交（如果有），然后推送；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a` | 本会话有未提交的改动就先提交，再推送 |
 
 小步提交方便 review 和回退，活儿干完了再 `push`。三个动作各占菜单里一行，点一下就走完。
+
+英文界面发英文提示词。三种动作的中英文版本都在 `src/client/messages.js` 的 `zh` / `en` 字典里，跟随界面语言。
 
 推送不区分仓库状态：有未提交的改动时 agent 会先提交再推，没有就直接推。
 
@@ -27,24 +29,22 @@ dsh plugin --profile web add dsh-git-commit-push
 - 点「提交推送」打开面板；再点一次、点面板外或按 Esc 关闭。打开后焦点落在第一个动作上。
 - 键盘聚焦这个入口后按 Enter 或空格打开；按 ↓ / ↑ 也能打开并聚焦首 / 末动作。面板里方向键在动作间切换，Enter 执行，Esc 关闭并把焦点还给入口。Tab 和原生菜单一样等同 Enter，Shift+Tab 关闭；焦点在入口上时 Tab 进入第一项。
 - 动作直接把对应指令发进当前会话，不经过输入框：你在输入框里正在写的内容、@ 引用、引用块和附件都保持原样，发送中的那条消息也不受影响。
-- 发送失败时面板保持打开并显示原因，可以直接重试。
+- 发送过程中菜单显示状态、选项暂时禁用；成功后菜单关闭并回到会话。发送失败时面板保持打开并显示原因，可以直接重试。
 - agent 正在跑的时候点，消息进队列，等这一轮结束再执行。
-- 新开的空会话里不显示这个入口——那儿还没有可提交的东西。
+- 新开的空会话里也显示这个入口。没有可提交的改动时，选择动作照样发送提示词，由 agent 回复没有可提交的内容。
 - 输入框变窄时标签会收起，只保留图标。
 
 ## 想改指令原文
 
-改 `src/client/actions.js` 里的 `ACTIONS`：
+改 `src/client/messages.js` 里对应 action 的 `.prompt`。`src/client/actions.js` 只保留三个 action id（`commit` / `split` / `push`），标签、提示和提示词都由它取键：
 
 ```js
-export const ACTIONS = [
-  { id: 'commit', prompt: 'commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
-  { id: 'split', prompt: 'split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
-  { id: 'push', prompt: 'commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a' },
-]
+'commit.prompt': '只把本次会话中做出的改动提交成一个 commit；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a',
+'split.prompt': '只把本次会话中做出的改动拆成多个逻辑 commit；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a',
+'push.prompt': '只把本次会话中做出的改动提交（如果有），然后推送；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a',
 ```
 
-`id` 对应 `src/client/messages.js` 的 `zh` / `en` 字典里的标签和提示，别改；`prompt` 就是发给 agent 的原文。面板宽度在 `src/client/constants.js` 的 `PANEL_WIDTH`。
+`zh` 和 `en` 两版一起改，两版表达同一约束：只动本次会话的改动，禁用那三种 git 命令。面板宽度在 `src/client/constants.js` 的 `PANEL_WIDTH`。
 
 ## 边界
 
@@ -60,9 +60,9 @@ index.js                Host 半边：空 apply，不注册任何服务
 src/client/index.jsx    浏览器入口：注册 slot、语言包和样式
 src/client/components/  CommitMenu、CommitMenuPanel 与图标
 src/client/styles/      触发按钮和菜单的 CSS
-src/client/actions.js   三个动作及其固定指令
+src/client/actions.js   三个动作 id
 src/client/constants.js 冷却时间与菜单尺寸
-src/client/messages.js  zh / en 文案
+src/client/messages.js  zh / en 文案，含提示词
 src/client/hooks/       菜单定位 hook
 src/client/lib/         定位与错误文案工具
 client.js               由 scripts/build.mjs 生成的浏览器 bundle，不要手改
