@@ -130,9 +130,9 @@ var import_react_dom = require("react-dom");
 
 // src/client/actions.js
 var ACTIONS = [
-  { id: "commit", prompt: "commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a" },
-  { id: "split", prompt: "split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a" },
-  { id: "push", prompt: "commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a" }
+  { id: "commit" },
+  { id: "split" },
+  { id: "push" }
 ];
 
 // src/client/components/CommitMenuPanel.jsx
@@ -269,7 +269,7 @@ function CommitMenu({ t, ctx, sessionId }) {
     const requestId = ++requestRef.current;
     setBusy(true);
     setFeedback(void 0);
-    binding.session.prompt([{ type: "text", text: action.prompt }], "queue").then(
+    binding.session.prompt([{ type: "text", text: t(`${action.id}.prompt`) }], "queue").then(
       (result) => {
         if (requestRef.current !== requestId) return;
         if (result !== void 0 && result.ok === false) {
@@ -398,10 +398,13 @@ var messages = {
     menu: "Git 动作",
     commit: "提交",
     "commit.hint": "一次性提交本会话的全部改动",
+    "commit.prompt": "只把本次会话中做出的改动提交成一个 commit；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a",
     split: "拆分提交",
     "split.hint": "把本会话的改动拆成多个逻辑 commit",
+    "split.prompt": "只把本次会话中做出的改动拆成多个逻辑 commit；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a",
     push: "推送",
     "push.hint": "本会话有未提交的改动就先提交，再推送",
+    "push.prompt": "只把本次会话中做出的改动提交（如果有），然后推送；不要动其他会话未提交的改动，绝不使用 git add -A、git add . 或 git commit -a",
     sending: "正在发送…",
     "error.send": "发送失败，请重试",
     "error.session": "当前会话不可用"
@@ -412,10 +415,13 @@ var messages = {
     menu: "Git actions",
     commit: "Commit",
     "commit.hint": "One commit for this session's changes",
+    "commit.prompt": "commit only the changes made in this session in one commit; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a",
     split: "Split commit",
     "split.hint": "Several logical commits for this session's changes",
+    "split.prompt": "split only the changes made in this session into logical commits; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a",
     push: "Push",
     "push.hint": "Commit this session's pending changes, then push",
+    "push.prompt": "commit only the changes made in this session (if any), then push; do not touch uncommitted changes from other sessions, and never use git add -A, git add . or git commit -a",
     sending: "Sending…",
     "error.send": "Could not send, please retry",
     "error.session": "This conversation is unavailable"
