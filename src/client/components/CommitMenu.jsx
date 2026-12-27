@@ -13,10 +13,7 @@ function menuItems(wrap) {
  * The glyph plus its action panel, rendered from standard Session slot props.
  * @param props - standard Session props, the Client context, and the copy.
  */
-export function CommitMenu({ t, ctx, sessionId, useSession }) {
-  // A blank Session has no staged work yet; the ritual starts once the
-  // conversation has a working directory and something happened in it.
-  const blank = useSession(state => state.blank)
+export function CommitMenu({ t, ctx, sessionId }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [feedback, setFeedback] = useState(undefined)
@@ -81,8 +78,6 @@ export function CommitMenu({ t, ctx, sessionId, useSession }) {
       document.removeEventListener('keydown', onKeyDown, true)
     }
   }, [open, close])
-
-  if (blank === true) return null
 
   const send = (action) => {
     const now = Date.now()

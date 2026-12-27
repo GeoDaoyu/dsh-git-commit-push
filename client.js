@@ -197,8 +197,7 @@ var import_jsx_runtime3 = require("react/jsx-runtime");
 function menuItems(wrap) {
   return wrap === null ? [] : Array.from(wrap.querySelectorAll(".dgc-item"));
 }
-function CommitMenu({ t, ctx, sessionId, useSession }) {
-  const blank = useSession((state) => state.blank);
+function CommitMenu({ t, ctx, sessionId }) {
   const [open, setOpen] = (0, import_react2.useState)(false);
   const [busy, setBusy] = (0, import_react2.useState)(false);
   const [feedback, setFeedback] = (0, import_react2.useState)(void 0);
@@ -257,7 +256,6 @@ function CommitMenu({ t, ctx, sessionId, useSession }) {
       document.removeEventListener("keydown", onKeyDown, true);
     };
   }, [open, close]);
-  if (blank === true) return null;
   const send = (action) => {
     const now = Date.now();
     if (pending.current || now - lastSend.current < COOLDOWN_MS) return;
