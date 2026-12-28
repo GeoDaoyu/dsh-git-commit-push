@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This is a DSH 0.3.x Web plugin. It adds a "Commit & push" menu to the composer; each action sends a fixed instruction into the current session and leaves the draft, mentions, and attachments untouched. The browser source is split under `src/client`; `scripts/build.mjs` (esbuild, a dev dependency only) bundles it into the single `client.js` the DSH loader serves. Unit tests use node:test.
+This is a DSH 0.4.x Web plugin. It adds a "Commit & push" menu to the composer; each action sends a fixed instruction into the current session and leaves the draft, mentions, and attachments untouched. The browser source is split under `src/client`; `scripts/build.mjs` (esbuild, a dev dependency only) bundles it into the single `client.js` the DSH loader serves. Unit tests use node:test.
 
 For the user-facing contract and limits, read [README.md](README.md) and [README.en.md](README.en.md). If behavior changes, update both.
 
